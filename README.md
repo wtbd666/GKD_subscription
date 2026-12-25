@@ -1,4 +1,4 @@
-[![Release](https://img.shields.io/badge/发行版-v4-blue)](https://github.com/wtbd666/GKD_subscription/releases/latest)
+[![Release](https://img.shields.io/badge/发行版-v5-blue)](https://github.com/wtbd666/GKD_subscription/releases/latest)
 [![已适配应用](https://img.shields.io/badge/已适配应用-1027-brightgreen)](./dist/README.md#应用规则)
 [![全局规则组](https://img.shields.io/badge/全局规则组-3-blueviolet)](./dist/README.md#全局规则)
 [![应用规则组](https://img.shields.io/badge/应用规则组-2594-orange)](./dist/README.md#应用规则)
@@ -16,7 +16,7 @@
 
 ## 🚀 订阅
 
-复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v4）：
+复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v5）：
 
 - GitHub Pages 源（推荐，推送后自动重新部署，无长时间缓存）
 
