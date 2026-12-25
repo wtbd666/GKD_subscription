@@ -18,10 +18,10 @@
 
 复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v{{VERSION}}）：
 
-- jsDelivr 源（推荐）
+- GitHub Pages 源（推荐，推送后自动重新部署，无长时间缓存）
 
   ```txt
-  https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  https://wtbd666.github.io/GKD_subscription/dist/gkd.json5
   ```
 
 - GitHub Raw 源（不走 CDN，永远最新，国内有时打不开）
@@ -39,19 +39,25 @@
   https://ghproxy.net/https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5
   ```
 
-- jsDelivr 备用源一
+- jsDelivr 源（有最长约 12 小时缓存，更新可能滞后）
+
+  ```txt
+  https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  ```
+
+- jsDelivr 备用源一（同上，有缓存）
 
   ```txt
   https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
   ```
 
-- jsDelivr 备用源二
+- jsDelivr 备用源二（同上，有缓存）
 
   ```txt
   https://gcore.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
   ```
 
-- jsDelivr 备用源三
+- jsDelivr 备用源三（同上，有缓存）
 
   ```txt
   https://testingcf.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
@@ -59,7 +65,7 @@
 
 </details>
 
-> jsDelivr 的 `@main` 链接有最长约 12 小时的 CDN 缓存，更新后如果没立刻生效属于正常现象；想马上拿到最新版可以用上面的 Raw 源，或访问 `https://purge.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5` 清理缓存。
+> 注意：jsDelivr 各镜像的 `@main` 链接缓存互不同步，可能出现「版本文件已更新、订阅文件还是旧版」的错位，导致 GKD 更新失败；遇到这种情况请换用上面的 GitHub Pages 源或 Raw 源。
 
 ## 📑 说明
 
