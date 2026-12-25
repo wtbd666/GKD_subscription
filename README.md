@@ -1,43 +1,90 @@
-# 优雅WaterのGKD订阅（GKD_subscription）
+[![Release](https://img.shields.io/badge/发行版-v3-blue)](https://github.com/wtbd666/GKD_subscription/releases/latest)
+[![已适配应用](https://img.shields.io/badge/已适配应用-1026-brightgreen)](./dist/README.md#应用规则)
+[![全局规则组](https://img.shields.io/badge/全局规则组-3-blueviolet)](./dist/README.md#全局规则)
+[![应用规则组](https://img.shields.io/badge/应用规则组-2591-orange)](./dist/README.md#应用规则)
 
-我的个人 GKD 订阅规则，基于 GKD 官方 [subscription-template](https://github.com/gkd-kit/subscription-template) 维护：
+# 优雅WaterのGKD订阅
+
+个人自用的 GKD 订阅规则库，基于 GKD 官方 [subscription-template](https://github.com/gkd-kit/subscription-template) 维护：
 规则用 TypeScript 写在 `src/` 里，构建后输出到 [`dist/gkd.json5`](./dist/gkd.json5)，手机上在 GKD 里添加下面任意一条链接即可订阅。
 
-## 订阅链接
+## 📢 声明
 
-在 GKD → 订阅 → 右下角「+」→ 粘贴链接：
+- 本仓库仅供个人学习交流使用，规则整理自开源社区订阅 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription) 与 [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription)
+- 不商用、不收费，非原创规则版权归原作者所有
+- 随缘更新，按需修改
 
-- **CDN（推荐）**：`https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
-- 备用 CDN：`https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
-- 备用 CDN：`https://gcore.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
-- 备用 CDN：`https://testingcf.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
-- GitHub Raw（不走 CDN，永远最新，国内有时打不开）：`https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
-- Raw 镜像（不走 CDN，国内可用）：`https://ghproxy.net/https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
+## 🚀 订阅
 
-> 订阅名：**优雅WaterのGKD模板** · id `2026122501` · 当前版本见 [dist/gkd.version.json5](./dist/gkd.version.json5)
+复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v3）：
 
-## 规则规模
+- jsDelivr 源（推荐）
 
-- **1026 个 App**、**2591 个应用规则组**、**3 个全局规则组**（开屏广告-全局 / 更新提示-全局 / 青少年模式-全局），合计 **5200+ 条规则**、**4563 个选择器**（全部通过 GKD 官方选择器解析器校验）
-- 规则类别 11 类：开屏广告、青少年模式、更新提示、评价提示、通知提示、权限提示、局部广告、全屏广告、分段广告、功能类、其他
-- 默认只勾选「开屏广告」分类；其他类别在 GKD 的订阅规则页里按需手动开启
-- 全局规则自带黑白名单（GKD 自身、微信、支付宝、部分系统工具/浏览器等 App 默认不应用全局规则，避免误触）
+  ```txt
+  https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  ```
 
-## 目录结构
+- GitHub Raw 源（不走 CDN，永远最新，国内有时打不开）
+
+  ```txt
+  https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5
+  ```
+
+<details>
+<summary>点击展开备用源</summary>
+
+- Raw 镜像（不走 CDN，国内可用）
+
+  ```txt
+  https://ghproxy.net/https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5
+  ```
+
+- jsDelivr 备用源一
+
+  ```txt
+  https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  ```
+
+- jsDelivr 备用源二
+
+  ```txt
+  https://gcore.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  ```
+
+- jsDelivr 备用源三
+
+  ```txt
+  https://testingcf.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5
+  ```
+
+</details>
+
+> jsDelivr 的 `@main` 链接有最长约 12 小时的 CDN 缓存，更新后如果没立刻生效属于正常现象；想马上拿到最新版可以用上面的 Raw 源，或访问 `https://purge.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5` 清理缓存。
+
+## 📑 说明
+
+- **已适配**：1026 个应用、2591 个应用规则组、3 个全局规则组（开屏广告-全局 / 更新提示-全局 / 青少年模式-全局），共 5200+ 条规则，完整清单见 [`dist/README.md`](./dist/README.md)
+- **默认只启用 `开屏广告` 一类规则**，其它类别（更新提示、青少年模式、评价提示、通知提示、权限提示、局部广告、全屏广告、分段广告、功能类、其他）需在 GKD 的规则类别里手动开启
+- **建议按需开启**：规则开得越多越耗电，也可能造成规则阻塞、触发变慢，不要无脑全开 → [耗电说明](https://gkd.li/guide/faq#power)
+- **更新方式**：修改 `src/` 并推送后，在 GitHub Actions 运行 `build_release` 发布新版本；手机 GKD 订阅页下拉刷新即可检查更新
+- **全局规则自带黑白名单**（`src/globalDefaultApps.ts`）：微信、支付宝、GKD 自身、部分系统工具/浏览器等 App 默认不应用全局规则，避免误触
+
+## 📂 目录结构
 
 ```txt
+Template.md              # 本 README 的模板（构建时自动填入版本与规则统计）
 src/
-├── subscription.ts      # 订阅基本信息（id / 名称 / 版本 / 作者）
+├── subscription.ts      # 订阅基本信息（id / 名称 / 版本 / 作者），按包名排序 App
 ├── categories.ts        # 规则类别（11 类）与默认开关
 ├── globalGroups.ts      # 全局规则组（开屏广告 / 更新提示 / 青少年模式）
 ├── globalDefaultApps.ts # 全局规则的黑白名单
 └── apps/                # 各 App 的规则（1026 个 .ts 文件，文件名即包名）
-dist/                    # 构建产物（gkd.json5 / gkd.version.json5 / CHANGELOG.md）
-scripts/                 # build.ts：构建并写入 dist；check.ts：校验订阅
+dist/                    # 构建产物（gkd.json5 / gkd.version.json5 / CHANGELOG.md / README.md）
+scripts/                 # build.ts：构建 dist 并刷新 README；check.ts：校验订阅；updateReadMeMd.ts：更新统计
 .github/workflows/       # build_release：构建发布；check_fix_push：检查并自动格式化
 ```
 
-## 修改与更新
+## 🛠 修改与更新
 
 1. 编辑 `src/` 下对应文件（新增 App 就在 `src/apps/` 里加一个 `<包名>.ts`，照着现有文件写）；
 2. 把 `src/subscription.ts` 的 `version` 加 1；
@@ -50,11 +97,17 @@ scripts/                 # build.ts：构建并写入 dist；check.ts：校验�
    pnpm run build
    ```
 
-4. 如果 GKD 没收到更新，可手动清理 jsDelivr 缓存（把链接贴到浏览器打开一次即可）：
-   `https://purge.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
+4. 手机 GKD 订阅页下拉刷新即可拿到新版本。
 
-## 规则来源
+## 📜 规则来源
 
-- 规则本体整理自开源订阅 [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription) 及其活跃续更分支 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)（v670，2026-12-24）；AIsouler 原仓库已于 2026-02 停更，Lin-arm 版本覆盖其全部 886 个 App 并额外新增 140 个 App，因此采用的是 Lin-arm 的 `src/` 全套规则与全局规则/黑白名单。
-- 工程结构来自 GKD 官方 [subscription-template](https://github.com/gkd-kit/subscription-template)，仅保留自己的订阅 id、名称、作者与版本号。
-- 仅供个人自用学习；若同时启用 AIsouler / Lin-arm 等同类订阅，可能出现规则重复，建议只保留一个。
+1. [gkd-kit/subscription](https://github.com/gkd-kit/subscription)：原始官方订阅源（2023.7 ~ 2024.2，最后版本 v185）
+2. [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription)：Fork 自官方源（2024.2 ~ 2026.2，最后版本 v406，886 个 App）
+3. [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)：续更分支（2026.2 起从 v406 续更，当前 v670，1026 个 App），本仓库规则本体全部同步自该仓库
+4. 本仓库：保留自己的订阅 id、名称、作者，工程结构来自 GKD 官方 subscription-template；与 AIsouler / Lin-arm 等同类订阅同时开启会重复，建议只保留一个
+
+## 🌈 其他
+
+- [GKD 官网](https://gkd.li/) · [基础使用教程](https://gkd.li/guide/) · [常见问题](https://gkd.li/guide/faq) · [API 文档](https://gkd.li/api/)
+- [GKD 网页审查工具增强脚本](https://github.com/adproqwq/MakeGKDInspectBetter) · [GKD Toolkit（VS Code 插件）](https://github.com/tianfangyetan1/vscode-gkd-toolkit) · [GKD Rule Studio](https://github.com/jjjj31/gkd-rule-studio)
+- [GKD 订阅模板](https://github.com/gkd-kit/subscription-template)（本仓库所用的工程模板）

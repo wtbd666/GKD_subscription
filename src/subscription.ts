@@ -14,6 +14,8 @@ apps.forEach((appConfig) => {
   });
   rawApps.push(appConfig);
 });
+// 固定按包名字典序排列，保证不同系统/机器构建出的 dist 顺序一致
+rawApps.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
 
 export default defineGkdSubscription({
   id: 2026122501,
