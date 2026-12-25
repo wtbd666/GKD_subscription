@@ -7,10 +7,12 @@
 
 在 GKD → 订阅 → 右下角「+」→ 粘贴链接：
 
-- **CDN（推荐）**：`https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
+- **CDN（推荐）**：`https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
+- 备用 CDN：`https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
 - 备用 CDN：`https://gcore.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
 - 备用 CDN：`https://testingcf.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
-- GitHub Raw：`https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
+- GitHub Raw（不走 CDN，永远最新，国内有时打不开）：`https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
+- Raw 镜像（不走 CDN，国内可用）：`https://ghproxy.net/https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
 
 > 订阅名：**优雅WaterのGKD模板** · id `2026122501` · 当前版本见 [dist/gkd.version.json5](./dist/gkd.version.json5)
 
