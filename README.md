@@ -1,7 +1,7 @@
-[![Release](https://img.shields.io/badge/发行版-v3-blue)](https://github.com/wtbd666/GKD_subscription/releases/latest)
-[![已适配应用](https://img.shields.io/badge/已适配应用-1026-brightgreen)](./dist/README.md#应用规则)
+[![Release](https://img.shields.io/badge/发行版-v4-blue)](https://github.com/wtbd666/GKD_subscription/releases/latest)
+[![已适配应用](https://img.shields.io/badge/已适配应用-1027-brightgreen)](./dist/README.md#应用规则)
 [![全局规则组](https://img.shields.io/badge/全局规则组-3-blueviolet)](./dist/README.md#全局规则)
-[![应用规则组](https://img.shields.io/badge/应用规则组-2591-orange)](./dist/README.md#应用规则)
+[![应用规则组](https://img.shields.io/badge/应用规则组-2594-orange)](./dist/README.md#应用规则)
 
 # 优雅WaterのGKD订阅
 
@@ -16,7 +16,7 @@
 
 ## 🚀 订阅
 
-复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v3）：
+复制以下任一链接到 GKD → 订阅 → 右下角 **+** 号导入即可使用（订阅名：**优雅WaterのGKD模板**，id `2026122501`，当前版本 v4）：
 
 - GitHub Pages 源（推荐，推送后自动重新部署，无长时间缓存）
 
@@ -69,7 +69,7 @@
 
 ## 📑 说明
 
-- **已适配**：1026 个应用、2591 个应用规则组、3 个全局规则组（开屏广告-全局 / 更新提示-全局 / 青少年模式-全局），共 5200+ 条规则，完整清单见 [`dist/README.md`](./dist/README.md)
+- **已适配**：1027 个应用、2594 个应用规则组、3 个全局规则组（开屏广告-全局 / 更新提示-全局 / 青少年模式-全局），共 5200+ 条规则，完整清单见 [`dist/README.md`](./dist/README.md)
 - **默认只启用 `开屏广告` 一类规则**，其它类别（更新提示、青少年模式、评价提示、通知提示、权限提示、局部广告、全屏广告、分段广告、功能类、其他）需在 GKD 的规则类别里手动开启
 - **建议按需开启**：规则开得越多越耗电，也可能造成规则阻塞、触发变慢，不要无脑全开 → [耗电说明](https://gkd.li/guide/faq#power)
 - **更新方式**：修改 `src/` 并推送后，在 GitHub Actions 运行 `build_release` 发布新版本；手机 GKD 订阅页下拉刷新即可检查更新
@@ -84,7 +84,7 @@ src/
 ├── categories.ts        # 规则类别（11 类）与默认开关
 ├── globalGroups.ts      # 全局规则组（开屏广告 / 更新提示 / 青少年模式）
 ├── globalDefaultApps.ts # 全局规则的黑白名单
-└── apps/                # 各 App 的规则（1026 个 .ts 文件，文件名即包名）
+└── apps/                # 各 App 的规则（1027 个 .ts 文件，文件名即包名）
 dist/                    # 构建产物（gkd.json5 / gkd.version.json5 / CHANGELOG.md / README.md）
 scripts/                 # build.ts：构建 dist 并刷新 README；check.ts：校验订阅；updateReadMeMd.ts：更新统计
 .github/workflows/       # build_release：构建发布；check_fix_push：检查并自动格式化
