@@ -14,45 +14,30 @@
 
 > 订阅名：**优雅WaterのGKD模板** · id `2026122501` · 当前版本见 [dist/gkd.version.json5](./dist/gkd.version.json5)
 
-## 内置规则
+## 规则规模
 
-1 个全局规则组 + 9 个应用规则组，共 19 条规则（23 个选择器全部通过 GKD 官方解析器校验）：
-
-| 类别     | 应用     | 规则组                        | 作用                                                                          |
-| -------- | -------- | ----------------------------- | ----------------------------------------------------------------------------- |
-| 开屏广告 | 全局     | `开屏广告-通用`               | 进入任意 App 的 10 秒内，出现「跳过」按钮就点（已单独写开屏规则的应用不生效） |
-| 开屏广告 | QQ       | `开屏广告`                    | 自动点 QQ 开屏的「跳过」                                                      |
-| 开屏广告 | QQ       | `开屏广告-QQ小程序开屏广告`   | QQ 小程序启动广告，点右下角「跳过」                                           |
-| 功能类   | QQ       | `功能类-自动[勾选]原图`       | 发图时自动勾上「原图」                                                        |
-| 开屏广告 | 哔哩哔哩 | `开屏广告`                    | 点倒计时/跳过按钮（用 vid 匹配，不会误触搜索框）                              |
-| 局部广告 | 哔哩哔哩 | `局部广告-评论区顶部公告横幅` | 点横幅右侧的「关闭」                                                          |
-| 分段广告 | 哔哩哔哩 | `分段广告-动态推荐卡片广告`   | 先点卡片上的「广告」标记，再点「不感兴趣」（两步规则）                        |
-| 开屏广告 | QQ音乐   | `开屏广告`                    | 自动点「跳过」                                                                |
-| 全屏广告 | QQ音乐   | `全屏广告-弹窗广告`           | 各类开屏后弹窗的「关闭」                                                      |
-| 开屏广告 | 微信     | `开屏广告-微信小程序`         | 微信小程序启动广告，等 800ms 后点「跳过」                                     |
-
-每条规则的 `snapshotUrls` 都是 GKD 快照（`https://i.gkd.li/i/数字`），浏览器打开即可查看规则对应的界面。
+- **1026 个 App**、**2591 个应用规则组**、**3 个全局规则组**（开屏广告-全局 / 更新提示-全局 / 青少年模式-全局），合计 **5200+ 条规则**、**4563 个选择器**（全部通过 GKD 官方选择器解析器校验）
+- 规则类别 11 类：开屏广告、青少年模式、更新提示、评价提示、通知提示、权限提示、局部广告、全屏广告、分段广告、功能类、其他
+- 默认只勾选「开屏广告」分类；其他类别在 GKD 的订阅规则页里按需手动开启
+- 全局规则自带黑白名单（GKD 自身、微信、支付宝、部分系统工具/浏览器等 App 默认不应用全局规则，避免误触）
 
 ## 目录结构
 
 ```txt
 src/
 ├── subscription.ts      # 订阅基本信息（id / 名称 / 版本 / 作者）
-├── categories.ts        # 规则类别（开屏广告 / 局部广告 / 分段广告 / 全屏广告 / 功能类）
-├── globalGroups.ts      # 全局规则组
-└── apps/                # 各 App 的规则
-    ├── com.tencent.mobileqq.ts   # QQ
-    ├── tv.danmaku.bili.ts        # 哔哩哔哩
-    ├── com.tencent.qqmusic.ts    # QQ音乐
-    └── com.tencent.mm.ts         # 微信
+├── categories.ts        # 规则类别（11 类）与默认开关
+├── globalGroups.ts      # 全局规则组（开屏广告 / 更新提示 / 青少年模式）
+├── globalDefaultApps.ts # 全局规则的黑白名单
+└── apps/                # 各 App 的规则（1026 个 .ts 文件，文件名即包名）
 dist/                    # 构建产物（gkd.json5 / gkd.version.json5 / CHANGELOG.md）
 scripts/                 # build.ts：构建并写入 dist；check.ts：校验订阅
-.github/workflows/       # build_release：构建发布；check_fix_push：格式检查
+.github/workflows/       # build_release：构建发布；check_fix_push：检查并自动格式化
 ```
 
 ## 修改与更新
 
-1. 编辑 `src/` 下对应文件（新增 App 就在 `src/apps/` 里加一个 `<包名>.ts`，照着模板文件写）；
+1. 编辑 `src/` 下对应文件（新增 App 就在 `src/apps/` 里加一个 `<包名>.ts`，照着现有文件写）；
 2. 把 `src/subscription.ts` 的 `version` 加 1；
 3. 推送到 `main` 后，在仓库 **Actions → build_release → Run workflow** 运行构建（会自动更新 `dist/` 并打 tag / Release）；
    也可以在本地执行：
@@ -63,10 +48,11 @@ scripts/                 # build.ts：构建并写入 dist；check.ts：校验�
    pnpm run build
    ```
 
-4. GKD 订阅页下拉刷新即可拿到新版本。
+4. 如果 GKD 没收到更新，可手动清理 jsDelivr 缓存（把链接贴到浏览器打开一次即可）：
+   `https://purge.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
 
 ## 规则来源
 
-- 应用规则组整理自社区续更的开源订阅 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)（v670，2026-12-24）的 QQ / 哔哩哔哩 / QQ音乐 / 微信 部分；原 AIsouler 仓库已于 2026-02 停更。
-- 全局「开屏广告-通用」是按 GKD 文档示例整理的简化版通用开屏规则。
-- 仅供个人自用学习，规则如失效欢迎自行调整。
+- 规则本体整理自开源订阅 [AIsouler/GKD_subscription](https://github.com/AIsouler/GKD_subscription) 及其活跃续更分支 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)（v670，2026-12-24）；AIsouler 原仓库已于 2026-02 停更，Lin-arm 版本覆盖其全部 886 个 App 并额外新增 140 个 App，因此采用的是 Lin-arm 的 `src/` 全套规则与全局规则/黑白名单。
+- 工程结构来自 GKD 官方 [subscription-template](https://github.com/gkd-kit/subscription-template)，仅保留自己的订阅 id、名称、作者与版本号。
+- 仅供个人自用学习；若同时启用 AIsouler / Lin-arm 等同类订阅，可能出现规则重复，建议只保留一个。
