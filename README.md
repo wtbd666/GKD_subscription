@@ -1,166 +1,71 @@
-# subscription-template
+# 优雅WaterのGKD订阅（GKD_subscription）
 
-GKD 订阅模板, 此仓库方便您直接构建自己订阅, 点击右上角 [Use this template](https://github.com/new?template_name=subscription-template&template_owner=gkd-kit) 即可使用
+我的个人 GKD 订阅规则，基于 GKD 官方 [subscription-template](https://github.com/gkd-kit/subscription-template) 维护：
+规则用 TypeScript 写在 `src/` 里，构建后输出到 [`dist/gkd.json5`](./dist/gkd.json5)，手机上在 GKD 里添加下面任意一条链接即可订阅。
 
-## 配置环境
+## 订阅链接
 
-请安装最新版 nodejs 和 pnpm 运行, 以及使用 vscode 打开项目
+在 GKD → 订阅 → 右下角「+」→ 粘贴链接：
 
-> [!IMPORTANT]
-> 选择器需要使用 nodejs@22 的 WasmGc 来校验 Java/Kotlin 正则表达式, 确保使用 nodejs>=22
+- **CDN（推荐）**：`https://cdn.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
+- GitHub Raw：`https://raw.githubusercontent.com/wtbd666/GKD_subscription/main/dist/gkd.json5`
+- 备用 CDN：`https://fastly.jsdelivr.net/gh/wtbd666/GKD_subscription@main/dist/gkd.json5`
 
-- nodejs>=**22** <https://nodejs.org/en/download>
-- pnpm>=9 <https://pnpm.io/zh/installation>
-- vscode <https://code.visualstudio.com>
+> 订阅名：**优雅WaterのGKD模板** · id `2026122501` · 当前版本见 [dist/gkd.version.json5](./dist/gkd.version.json5)
 
-安装好后使用模板, 假设您刚刚使用 `Use this template` 创建的仓库是 `https://github.com/username/subscription`
+## 内置规则
 
-接下来下载并初始化环境
+1 个全局规则组 + 9 个应用规则组，共 19 条规则（23 个选择器全部通过 GKD 官方解析器校验）：
 
-```shell
-git clone https://github.com/username/subscription
-cd subscription
-pnpm install
-```
+| 类别     | 应用     | 规则组                        | 作用                                                                          |
+| -------- | -------- | ----------------------------- | ----------------------------------------------------------------------------- |
+| 开屏广告 | 全局     | `开屏广告-通用`               | 进入任意 App 的 10 秒内，出现「跳过」按钮就点（已单独写开屏规则的应用不生效） |
+| 开屏广告 | QQ       | `开屏广告`                    | 自动点 QQ 开屏的「跳过」                                                      |
+| 开屏广告 | QQ       | `开屏广告-QQ小程序开屏广告`   | QQ 小程序启动广告，点右下角「跳过」                                           |
+| 功能类   | QQ       | `功能类-自动[勾选]原图`       | 发图时自动勾上「原图」                                                        |
+| 开屏广告 | 哔哩哔哩 | `开屏广告`                    | 点倒计时/跳过按钮（用 vid 匹配，不会误触搜索框）                              |
+| 局部广告 | 哔哩哔哩 | `局部广告-评论区顶部公告横幅` | 点横幅右侧的「关闭」                                                          |
+| 分段广告 | 哔哩哔哩 | `分段广告-动态推荐卡片广告`   | 先点卡片上的「广告」标记，再点「不感兴趣」（两步规则）                        |
+| 开屏广告 | QQ音乐   | `开屏广告`                    | 自动点「跳过」                                                                |
+| 全屏广告 | QQ音乐   | `全屏广告-弹窗广告`           | 各类开屏后弹窗的「关闭」                                                      |
+| 开屏广告 | 微信     | `开屏广告-微信小程序`         | 微信小程序启动广告，等 800ms 后点「跳过」                                     |
 
-如果因为网络问题安装失败, 将上面的 `pnpm install` 换成下面命令使用 阿里镜像源 重新安装即可
-
-```sh
-pnpm install --registry=https://registry.npmmirror.com
-```
-
-![image](https://e.gkd.li/33bb6379-2fae-4139-abc3-6250a287ad84)
-
-至此环境已在 `subscription` 目录下初始化完毕, 使用 vscode 打开目录即可开始开发
-
-接下来下面所有的示例链接都基于 `username/subscription`, 请自行替换后打开
-
-`pnpm install` 用于安装依赖, 如果您的 [./package.json](./package.json) 发生变化, 则需要再次运行 `pnpm install`
-
----
-
-如果您无法初始化 nodejs 环境, 那可以直接使用 github 网页编辑文件后在线提交, 点击下面链接即可在线编辑
-
-<https://github.com/username/subscription/edit/main/src/subscription.ts>
-
-![image](https://e.gkd.li/bb539a50-cbdb-4fec-8a93-4a9c5d067de0)
+每条规则的 `snapshotUrls` 都是 GKD 快照（`https://i.gkd.li/i/数字`），浏览器打开即可查看规则对应的界面。
 
 ## 目录结构
 
-- 订阅详情 [./src/subscription.ts](./src/subscription.ts)
-- 全局规则 [./src/globalGroups.ts](./src/globalGroups.ts)
-- 规则分类 [./src/categories.ts](./src/categories.ts)
-- 应用规则 [./src/apps](./src/apps/)
-
-在 vscode 内使用鼠标悬浮在任意字段上即可查看注释说明, 也可在 <https://gkd.li/api> 搜索查看
-
-![image](https://e.gkd.li/3b3c8b14-f7f4-46ee-90dc-b69b9233f993)
-
-现在您可编辑 [./src](./src/) 下的文件来自定义您的订阅, 构建后的订阅文件处于 [./dist](./dist/) 目录下
-
-另外您必须修改 订阅详情 [./src/subscription.ts](./src/subscription.ts) 下的 id 字段, 否则可能会和其它订阅冲突, 填一个较大的随机数字即可
-
-可以在 github 查找下方代码块 ([快捷链接](https://github.com/search?q=export+default+defineGkdSubscription%28%7B+++id%3A+&type=code)), 查看您的订阅id是否跟已有项目重复
-
-```ts
-export default defineGkdSubscription({
-  id:
-```
-
-## 格式修复
-
-我们使用 [prettier](https://github.com/prettier/prettier) 来格式化代码 和 [eslint](https://github.com/eslint/eslint) 来检测并修复代码错误
-
-同时使用 [simple-git-hooks](https://github.com/toplenboren/simple-git-hooks) 在您提交代码时运行格式化和代码检测修复脚本
-
-当您的代码存在错误时, 它会阻止您提交代码并输出具体错误以供您手动修复后再次提交
-
-当提交代码到仓库时, 我们也需要使用 github actions 来帮助自动格式化并修复代码, 因此您需要开启仓库的此项权限
-
-打开 <https://github.com/username/subscription/settings/actions>
-
-然后找到 Workflow permissions 点击 Read and write permissions 然后点击下方的 Save 即可
-
-![image](https://e.gkd.li/89dd8c22-f3f0-4331-a3d1-03d466dcc3d6)
-
-## 构建订阅
-
-我们需要将 [./src](./src/) 分散的文件合并为一个 gkd.json5 的最终订阅文件并输出到 [./dist](./dist/) 目录下
-
-推荐使用 github actions 进行构建, 在 [./.github/workflows](./.github/workflows) 下有 3 个工作流
-
-我们使用其中的 `build_release.yml` 构建并发布
-
-打开 <https://github.com/username/subscription/actions/workflows/build_release.yml>
-
-然后点击右侧的 `Run workflow` 即可运行并发布
-
-![image](https://e.gkd.li/ab202786-d56d-4dba-a5ee-03190aafb6e6)
-
-构建后订阅将输出到 dist 目录下, gkd.json 的文件订阅地址如下, 复制后到 GKD 添加即可
-
 ```txt
-https://raw.githubusercontent.com/username/subscription/main/dist/gkd.json5
+src/
+├── subscription.ts      # 订阅基本信息（id / 名称 / 版本 / 作者）
+├── categories.ts        # 规则类别（开屏广告 / 局部广告 / 分段广告 / 全屏广告 / 功能类）
+├── globalGroups.ts      # 全局规则组
+└── apps/                # 各 App 的规则
+    ├── com.tencent.mobileqq.ts   # QQ
+    ├── tv.danmaku.bili.ts        # 哔哩哔哩
+    ├── com.tencent.qqmusic.ts    # QQ音乐
+    └── com.tencent.mm.ts         # 微信
+dist/                    # 构建产物（gkd.json5 / gkd.version.json5 / CHANGELOG.md）
+scripts/                 # build.ts：构建并写入 dist；check.ts：校验订阅
+.github/workflows/       # build_release：构建发布；check_fix_push：格式检查
 ```
 
-## 镜像加速
+## 修改与更新
 
-raw.githubusercontent.com 在大陆的访问常常无法访问
+1. 编辑 `src/` 下对应文件（新增 App 就在 `src/apps/` 里加一个 `<包名>.ts`，照着模板文件写）；
+2. 把 `src/subscription.ts` 的 `version` 加 1；
+3. 推送到 `main` 后，在仓库 **Actions → build_release → Run workflow** 运行构建（会自动更新 `dist/` 并打 tag / Release）；
+   也可以在本地执行：
 
-您可以换成 <https://fastly.jsdelivr.net/gh/username/subscription@main/dist/gkd.json5> 加速访问
+   ```sh
+   pnpm install
+   pnpm run check
+   pnpm run build
+   ```
 
-如果无法访问 raw.githubusercontent.com 和 fastly.jsdelivr.net
+4. GKD 订阅页下拉刷新即可拿到新版本。
 
-请自行解决网络问题
+## 规则来源
 
-## 自定义配置文件
-
-注意: **大多数情况下, 你不需要自定义, 使用默认配置时, 下面此节教程无需了解**
-
-你可以在 [./package.json](./package.json) 下添加 gkd 属性配置自定义构建选项
-
-```json
-{
-  "gkd": {
-    "outDir": "dist",
-    "file": "gkd.json5",
-    "versionFile": "gkd.version.json5",
-    "changelog": "CHANGELOG.md",
-    "README.md": "README.md"
-  }
-}
-```
-
-这个 gkd 属性的类型如下
-
-```ts
-/**
- * @default package.json.gkd
- */
-type GkdConfig = {
-  /**
-   * @default 'dist'
-   */
-  outDir?: string;
-  /**
-   * @default 'gkd.json5'
-   */
-  file?: string;
-  /**
-   * @default 'gkd.version.json5'
-   */
-  versionFile?: string;
-  /**
-   * @default 'CHANGELOG.md'
-   */
-  changelog?: string;
-  /**
-   * @default 'README.md'
-   */
-  readme?: string;
-};
-```
-
-如果不想写配置文件, 也可以将这个参数直接传递给 `@gkd-kit/tools` 的 `updateDist` 函数
-
-手动传递参数的时候, 你必须显式将路径(非文件名)参数传递给 [./.github/workflows/build_release.yml](./.github/workflows/build_release.yml) 下的 `updatePkgVersion` 和 `stdoutGkdVersion` 函数
+- 应用规则组整理自社区续更的开源订阅 [Lin-arm/GKD_subscription](https://github.com/Lin-arm/GKD_subscription)（v670，2026-12-24）的 QQ / 哔哩哔哩 / QQ音乐 / 微信 部分；原 AIsouler 仓库已于 2026-02 停更。
+- 全局「开屏广告-通用」是按 GKD 文档示例整理的简化版通用开屏规则。
+- 仅供个人自用学习，规则如失效欢迎自行调整。
